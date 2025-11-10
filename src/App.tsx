@@ -3,6 +3,19 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [car, setCar] = useState({
+    brand:"Toyota",
+    model:"Corolla",
+    year:2020
+  })
+
+  const updateColor = () => {
+  setCar(() => {
+    return { ...car, brand: "blue" }
+  });
+}
+
+  
   // const handleCount = () =>{
   //   setCount(count + 1)
   // }
@@ -17,6 +30,15 @@ function App() {
      >
       Increment
      </button>
+
+     <h2>Car Details</h2>
+     <p>
+      Your car is a {car.brand} {car.model} from {car.year}
+     </p>
+     <button
+     type='button'
+     onClick={updateColor}
+     >Change car name</button>
     </>
   )
 }
