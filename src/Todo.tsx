@@ -1,4 +1,4 @@
-import { useState} from "react";
+import { useState } from "react";
 
 export default function Todo() {
   const [todos, setTodos] = useState([
@@ -20,10 +20,22 @@ export default function Todo() {
     setNewTodo("");
   };
 
+  const handleDelete = (id: number) => {
+    setTodos(todos.filter((todo) => todo.id !== id));
+  }
+
+  const handleComplete = (id: number) => {
+    setTodos(
+      todos.map((todo) =>
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo
+      )
+    );
+  }
+
   return (
     <div>
       <h1>Todo List App</h1>
-      <input onChange={handleChange} type="text" />
+      <input onChange={handleChange} value={newTodo } type="text" />
       <button onClick={handleClick}>Add Todo</button>
       <h3>Count:</h3>
       <span>4/ 20 complete</span> &ensp;
@@ -36,8 +48,8 @@ export default function Todo() {
         {todos.map((todo) => (
           <li key={todo.id}>
             {todo.text} &ensp;
-            <button>Completed</button> &ensp;{" "}
-            <button>Delete</button>
+            <button onClick={() => handleComplete(todo.id)}>Completed</button> &ensp;{" "}
+            <button onClick={() => handleDelete(todo.id)}>Delete</button>
           </li>
         ))}
       </ul>
